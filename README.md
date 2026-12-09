@@ -2,7 +2,7 @@
 
 ## 📖 Description
 
-**Task-Tracker** is a lightweight command-line interface (CLI) built with Python and [Rich](https://github.com) to track and manage your daily tasks directly from the terminal. It handles local filesystem storage, user inputs, and clean terminal formatting.
+[**Task-Tracker**](https://roadmap.sh/projects/task-tracker) is a lightweight command-line interface (CLI) built with Python and [Rich](https://github.com) to track and manage your daily tasks directly from the terminal. It handles local filesystem storage, user inputs, and clean terminal formatting.
 
 ---
 
