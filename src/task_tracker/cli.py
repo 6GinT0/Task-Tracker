@@ -1,13 +1,11 @@
 from pathlib import Path
-from task_tracker.services.task_manager import TaskManager
+
 from rich.console import Console
 from rich.table import Table
 
-status_mapping = {
-    "pending": "[bold yellow]Pending[/bold yellow]",
-    "in-progress": "[bold blue]In Progress[/bold blue]",
-    "done": "[bold green]Done[/bold green]",
-}
+from task_tracker.domain.task import TaskStatus
+from task_tracker.services.task_manager import TaskManager
+
 
 class CLI:
     console = Console()
@@ -32,14 +30,9 @@ class CLI:
         table.add_column("Last Updated", justify="center", style="magenta")
 
         for t in tasks:
-            estado_formateado = status_mapping.get(t["status"], t["status"])
-            
-            table.add_row(
-                str(t["id"]),
-                t["description"],
-                estado_formateado,
-                t["updatedAt"]
-            )
+            estado_formateado = TaskStatus(t.status).formatted()
+
+            table.add_row(str(t.id), t.description, estado_formateado, t.updated_at)
 
         self.console.print(table)
 
@@ -48,17 +41,29 @@ class CLI:
         self.console.print(f"[green]Task added:[/green] {description}")
 
     def update_task(self, task_id: int, description: str) -> None:
-        self.task_manager.update(task_id, description)
-        self.console.print(f"[blue]Task {task_id} updated to:[/blue] {description}")
+        try:
+            self.task_manager.update(task_id, description)
+            self.console.print(f"[blue]Task {task_id} updated to:[/blue] {description}")
+        except ValueError as e:
+            self.console.print(f"[red]{e}[/red]")
 
     def delete_task(self, task_id: int) -> None:
-        self.task_manager.delete(task_id)
-        self.console.print(f"[red]Task {task_id} deleted.[/red]")
+        success = self.task_manager.delete(task_id)
+        if success:
+            self.console.print(f"[red]Task {task_id} deleted.[/red]")
+        else:
+            self.console.print(f"[red]Task {task_id} not found.[/red]")
 
     def mark_done(self, task_id: int) -> None:
-        self.task_manager.mark_done(task_id)
-        self.console.print(f"[green]Task {task_id} marked as done.[/green]")
+        try:
+            self.task_manager.mark_done(task_id)
+            self.console.print(f"[green]Task {task_id} marked as done.[/green]")
+        except ValueError as e:
+            self.console.print(f"[red]{e}[/red]")
 
     def mark_in_progress(self, task_id: int) -> None:
-        self.task_manager.mark_in_progress(task_id)
-        self.console.print(f"[blue]Task {task_id} marked as in progress.[/blue]")
+        try:
+            self.task_manager.mark_in_progress(task_id)
+            self.console.print(f"[blue]Task {task_id} marked as in progress.[/blue]")
+        except ValueError as e:
+            self.console.print(f"[red]{e}[/red]")

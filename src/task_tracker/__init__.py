@@ -1,6 +1,7 @@
 from task_tracker.cli import CLI
 from task_tracker.services.parser import Parser
 
+
 def main() -> None:
     cli = CLI()
     parser = Parser()

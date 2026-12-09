@@ -1,7 +1,7 @@
 [project]
 name = "task-tracker"
 version = "0.1.0"
-description = "Add your description here"
+description = "Task Tracker CLI"
 readme = "README.md"
 authors = [
     { name = "6GinT0", email = "ulisesaucedo.se04@gmail.com" }
@@ -17,3 +17,19 @@ task-tracker = "task_tracker:main"
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
